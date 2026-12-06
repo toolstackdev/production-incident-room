@@ -1,0 +1,45 @@
+Timing is on.
+DROP TABLE
+Time: 0.822 ms
+psql:/repro.sql:6: NOTICE:  table "orders" does not exist, skipping
+CREATE TABLE
+Time: 42.931 ms
+INSERT 0 2000000
+Time: 13718.709 ms (00:13.719)
+ANALYZE
+Time: 420.004 ms
+                                                      QUERY PLAN                                                      
+----------------------------------------------------------------------------------------------------------------------
+ Gather  (cost=1000.00..24156.67 rows=10 width=22) (actual time=0.683..97.345 rows=10 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=11446 read=1293
+   ->  Parallel Seq Scan on orders  (cost=0.00..23155.67 rows=4 width=22) (actual time=11.810..86.219 rows=3 loops=3)
+         Filter: (customer_id = 42)
+         Rows Removed by Filter: 666663
+         Buffers: shared hit=11446 read=1293
+ Planning:
+   Buffers: shared hit=22 read=3
+ Planning Time: 0.326 ms
+ Execution Time: 97.391 ms
+(12 rows)
+
+Time: 98.764 ms
+CREATE INDEX
+Time: 1916.743 ms (00:01.917)
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on orders  (cost=4.51..43.79 rows=10 width=22) (actual time=0.039..0.060 rows=10 loops=1)
+   Recheck Cond: (customer_id = 42)
+   Heap Blocks: exact=10
+   Buffers: shared hit=15 read=1
+   ->  Bitmap Index Scan on idx_orders_customer  (cost=0.00..4.50 rows=10 width=0) (actual time=0.026..0.026 rows=10 loops=1)
+         Index Cond: (customer_id = 42)
+         Buffers: shared hit=6
+ Planning:
+   Buffers: shared hit=13 read=1
+ Planning Time: 0.257 ms
+ Execution Time: 0.080 ms
+(11 rows)
+
+Time: 0.800 ms

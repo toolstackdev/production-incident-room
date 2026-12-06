@@ -1,0 +1,29 @@
+# Production Incident Room: runnable repros
+
+Real production bugs, **broken on purpose so you can watch them fail**, then fixed.
+Every folder matches an episode of *Production Incident Room* on the ToolStack YouTube channel (30-second Shorts).
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/GITHUB_USER/production-incident-room)
+
+Click the button to get Java 21 and PostgreSQL 16 in your browser. There's nothing to install, and it runs on your own free GitHub Codespaces hours.
+Or clone it and run locally with Java 21+ (and Docker for the SQL repro).
+
+| # | Incident | Run it | What you'll see |
+|---|---|---|---|
+| 003 | [@Transactional didn't roll back](003-transactional-self-call) | `cd 003-transactional-self-call && ./mvnw test` | With the bug, 1 ledger row survives the failure; with the fix, 0 |
+| 004 | [Virtual threads froze checkout](004-virtual-thread-pinning) | `java -Djdk.virtualThreadScheduler.parallelism=4 004-virtual-thread-pinning/PinningDemo.java` | `synchronized` 47× slower than `ReentrantLock` on Java 21 |
+| 005 | [One empty DNS record (AWS, Oct 2025)](005-check-then-act-race) | `java 005-check-then-act-race/EnactorRace.java` | The check-then-act race leaves the endpoint `<EMPTY>` |
+| 006 | [Cache stampede](006-cache-stampede) | `java 006-cache-stampede/StampedeDemo.java` | 1,000 DB queries and 30 s waits, versus 1 query |
+| 009 | [Missing index froze checkout](009-missing-index) | `psql -f 009-missing-index/repro.sql` | Seq Scan 97 ms → Index Scan 0.08 ms |
+
+Each folder has a README with the story, how to run it, and a **3-question quiz** to check you've got it.
+
+## Want more?
+
+- **Watch:** ToolStack on YouTube, *Production Incident Room* playlist
+- **Read:** the long versions on dev.to: [dev.to/toolstackdev](https://dev.to/toolstackdev)
+- **The Production Incident Playbook** goes deeper on every incident: what you'll see at 2 AM, a 5-minute diagnosis checklist, guardrail tests, a one-page runbook card and an interview answer. *(Coming soon.)*
+
+Found a bug in a repro, or have a production story we should cover? Open an issue.
+
+*ShopForge is our fictional store; the failure patterns are real. Incident Files episodes cite the company's own post-incident report; their code is our illustration.*

@@ -1,0 +1,5 @@
+1000 requests hit an expired key at once; query 300 ms; 10 DB connections
+
+Naive (the bug)        DB queries:  1000   peak running:  10   requests that waited:  1000   slowest:  30829 ms
+Single-flight          DB queries:     1   peak running:   1   requests that waited:  1000   slowest:    323 ms
+Stale-while-revalidate DB queries:     1   peak running:   1   requests that waited:     1   slowest:    302 ms

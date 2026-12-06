@@ -1,0 +1,17 @@
+== Java 21, 4 carriers
+Java 21, carrier threads: 4, 200 requests x 200 ms each
+synchronized   10352 ms
+ReentrantLock    219 ms
+synchronized was 47.3x slower
+
+== Java 21, default carriers
+Java 21, carrier threads: default (= CPU cores), 200 requests x 200 ms each
+synchronized    3546 ms
+ReentrantLock    216 ms
+synchronized was 16.4x slower
+
+== Java 25 (JEP 491), 4 carriers
+Java 25, carrier threads: 4, 200 requests x 200 ms each
+synchronized     230 ms
+ReentrantLock    205 ms
+synchronized was 1.1x slower
