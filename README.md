@@ -3,6 +3,8 @@
 Real production bugs, **broken on purpose so you can watch them fail**, then fixed.
 Every folder matches an episode of *Production Incident Room* on the ToolStack YouTube channel (30-second Shorts).
 
+> 📬 **Free PDF: 10 production incident questions senior backend interviews ask**, with answers, plus one real incident every Friday. [Get it here](https://toolstack-2.kit.com/c4a393f050)
+
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/toolstackdev/production-incident-room)
 
 Click the button to get Java 21 and PostgreSQL 16 in your browser. There's nothing to install, and it runs on your own free GitHub Codespaces hours.
