@@ -3,7 +3,7 @@
 Real production bugs, **broken on purpose so you can watch them fail**, then fixed.
 Every folder matches an episode of *Production Incident Room* on the ToolStack YouTube channel (30-second Shorts).
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/GITHUB_USER/production-incident-room)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/toolstackdev/production-incident-room)
 
 Click the button to get Java 21 and PostgreSQL 16 in your browser. There's nothing to install, and it runs on your own free GitHub Codespaces hours.
 Or clone it and run locally with Java 21+ (and Docker for the SQL repro).
