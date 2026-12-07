@@ -3,7 +3,7 @@
 Real production bugs, **broken on purpose so you can watch them fail**, then fixed.
 Every folder matches an episode of *Production Incident Room* on the ToolStack YouTube channel (30-second Shorts).
 
-> 📬 **Free PDF: 10 production incident questions senior backend interviews ask**, with answers, plus one real incident every Friday. [Get it here](https://toolstack-2.kit.com/c4a393f050)
+> 📬 **Free PDF: 10 production incident questions senior backend interviews ask**, with answers, plus one real incident every Friday. [Get it here](https://toolstack-2.kit.com/c4a393f050?utm_source=github&utm_medium=readme&utm_campaign=production-incident-room)
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/toolstackdev/production-incident-room)
 
