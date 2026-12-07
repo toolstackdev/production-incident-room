@@ -1,0 +1,8 @@
+Report for 2026-12-06 (business zone Asia/Kolkata, server zone UTC)
+
+order placed (IST)  | bug: LocalDateTime.now() on a UTC server | fix: Instant + business zone
+2026-12-06T00:30    | stored 2026-12-05T19:00 -> day 2026-12-05 MISSED | day 2026-12-06 
+2026-12-06T03:15    | stored 2026-12-05T21:45 -> day 2026-12-05 MISSED | day 2026-12-06 
+2026-12-06T11:00    | stored 2026-12-06T05:30 -> day 2026-12-06        | day 2026-12-06 
+
+Orders in the 2026-12-06 report: bug 1 of 3, fix 3 of 3

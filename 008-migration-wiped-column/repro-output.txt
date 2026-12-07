@@ -1,0 +1,12 @@
+customer table: 1,000 rows; rolling deploy of 4 servers; 40 phone updates while it runs
+
+One-step rename (ADD + copy + DROP in one release) - the bug
+  phone updates during the deploy: 40 (for 40 customers)
+  customers whose new number is gone: 15
+  failed requests on old servers: 2
+
+Expand / contract over 3 releases - the fix
+  phone updates during the deploy: 40 (for 40 customers)
+  customers whose new number is gone: 0
+  failed requests on old servers: 0
+

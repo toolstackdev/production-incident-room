@@ -12,10 +12,13 @@ Or clone it and run locally with Java 21+ (and Docker for the SQL repro).
 
 | # | Incident | Run it | What you'll see |
 |---|---|---|---|
+| 001 | [Orders after midnight vanished](001-midnight-timezone) | `java 001-midnight-timezone/MidnightOrderDemo.java` | 2 of 3 orders land in yesterday's report; with `Instant`, 0 |
 | 003 | [@Transactional didn't roll back](003-transactional-self-call) | `cd 003-transactional-self-call && ./mvnw test` | With the bug, 1 ledger row survives the failure; with the fix, 0 |
 | 004 | [Virtual threads froze checkout](004-virtual-thread-pinning) | `java -Djdk.virtualThreadScheduler.parallelism=4 004-virtual-thread-pinning/PinningDemo.java` | `synchronized` 47× slower than `ReentrantLock` on Java 21 |
 | 005 | [One empty DNS record (AWS, Oct 2025)](005-check-then-act-race) | `java 005-check-then-act-race/EnactorRace.java` | The check-then-act race leaves the endpoint `<EMPTY>` |
 | 006 | [Cache stampede](006-cache-stampede) | `java 006-cache-stampede/StampedeDemo.java` | 1,000 DB queries and 30 s waits, versus 1 query |
+| 007 | [Retry storm](007-retry-storm) | `java 007-retry-storm/RetryStormDemo.java` | 10.5x calls, never recovers; with backoff + budget, recovers at once |
+| 008 | [Migration wiped a column](008-migration-wiped-column) | `java 008-migration-wiped-column/RollingDeployDemo.java` | 15 of 40 new phone numbers lost; with expand/contract, 0 |
 | 009 | [Missing index froze checkout](009-missing-index) | `psql -f 009-missing-index/repro.sql` | Seq Scan 97 ms → Index Scan 0.08 ms |
 
 Each folder has a README with the story, how to run it, and a **3-question quiz** to check you've got it.

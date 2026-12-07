@@ -1,0 +1,32 @@
+Payments: capacity 100 calls/s, 80 new checkouts/s, blip t=10-20s (capacity 20)
+
+Naive: instant retries, 5 x 3 layers (the bug)
+  t= 0s  calls/s    80  succeeded 100.0%
+  t= 5s  calls/s    80  succeeded 100.0%
+  t=10s  calls/s    80  succeeded   6.3%
+  t=15s  calls/s   470  succeeded   0.0%
+  t=20s  calls/s   870  succeeded   1.3%
+  t=25s  calls/s  1151  succeeded   0.7%
+  t=30s  calls/s  1145  succeeded   0.7%
+  t=35s  calls/s  1144  succeeded   0.7%
+  t=40s  calls/s  1141  succeeded   0.7%
+  t=45s  calls/s  1140  succeeded   0.7%
+  t=50s  calls/s  1141  succeeded   0.7%
+  t=55s  calls/s  1141  succeeded   0.7%
+  -> 50169 payment calls for 4800 checkouts (10.5x), NEVER recovered after the blip ended at t=20s
+
+Fixed: one layer, backoff + jitter, retry budget, circuit breaker
+  t= 0s  calls/s    80  succeeded 100.0%
+  t= 5s  calls/s    80  succeeded 100.0%
+  t=10s  calls/s    80  succeeded   6.3%
+  t=15s  calls/s    80  succeeded   6.3%
+  t=20s  calls/s    80  succeeded 100.0%
+  t=25s  calls/s    80  succeeded 100.0%
+  t=30s  calls/s    80  succeeded 100.0%
+  t=35s  calls/s    80  succeeded 100.0%
+  t=40s  calls/s    80  succeeded 100.0%
+  t=45s  calls/s    80  succeeded 100.0%
+  t=50s  calls/s    80  succeeded 100.0%
+  t=55s  calls/s    80  succeeded 100.0%
+  -> 4816 payment calls for 4800 checkouts (1.0x), recovered at t=20s (blip ended at t=20s)
+
