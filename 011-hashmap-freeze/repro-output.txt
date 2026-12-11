@@ -1,0 +1,9 @@
+trial  1: STUCK: 3 writer(s) still RUNNABLE after 15 s
+          writer-0 at java.base/java.util.HashMap$TreeNode.putTreeVal(HashMap.java:2176)
+HashMap: 1 stuck, 0 crashed, 0 lost writes
+
+ConcurrentHashMap: 0 stuck, 0 crashed, 0 lost writes
+
+real	0m2.949s
+user	0m0.015s
+sys	0m0.061s
