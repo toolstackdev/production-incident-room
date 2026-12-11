@@ -20,6 +20,7 @@ Or clone it and run locally with Java 21+ (and Docker for the SQL repro).
 | 007 | [Retry storm](007-retry-storm) | `java 007-retry-storm/RetryStormDemo.java` | 10.5x calls, never recovers; with backoff + budget, recovers at once |
 | 008 | [Migration wiped a column](008-migration-wiped-column) | `java 008-migration-wiped-column/RollingDeployDemo.java` | 15 of 40 new phone numbers lost; with expand/contract, 0 |
 | 009 | [Missing index froze checkout](009-missing-index) | `psql -f 009-missing-index/repro.sql` | Seq Scan 97 ms → Index Scan 0.08 ms |
+| LF01 | [Facebook turned itself off to fix itself (2010)](lf01-facebook-feedback-loop) | `java lf01-facebook-feedback-loop/FeedbackLoopDemo.java` | Self-repair loop: 10x DB capacity, never recovers; with 3 patterns, 0 failed requests |
 
 Each folder has a README with the story, how to run it, and a **3-question quiz** to check you've got it.
 

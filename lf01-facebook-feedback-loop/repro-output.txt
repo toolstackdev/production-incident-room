@@ -1,0 +1,45 @@
+Hot config key read 200,000 times/s by 500 servers; DB capacity 20,000 queries/s.
+t=5s bad config value written, t=15s reverted.
+
+== Naive self-repair (the bug). At t=40s the site is turned off, then ramped back
+   t   user req/s   DB queries/s   DB errors/s   users served   cache
+   0s      200,000              0             0          100%   VALID
+   5s      200,000        200,000       198,000            0%   EMPTY
+   6s      200,000        200,000       198,000            0%   EMPTY
+  10s      200,000        200,000       198,000            0%   EMPTY
+  15s      200,000        200,000       198,000            1%   EMPTY
+  16s      200,000        200,000       198,000            1%   EMPTY
+  20s      200,000        200,000       198,000            1%   EMPTY
+  25s      200,000        200,000       198,000            1%   EMPTY
+  30s      200,000        200,000       198,000            1%   EMPTY
+  35s      200,000        200,000       198,000            1%   EMPTY
+  40s            0              0             0      site OFF   EMPTY
+  45s       20,000          2,000             0          100%   VALID
+  46s       40,000              0             0          100%   VALID
+  50s      120,000              0             0          100%   VALID
+  55s      200,000              0             0          100%   VALID
+  60s      200,000              0             0          100%   VALID
+  65s      200,000              0             0          100%   VALID
+   peak DB load: 200,000 queries/s (capacity 20,000)   failed user requests: 6,950,000   DB errors stop at: t=40s
+
+== Single-flight + repair budget + circuit breaker + serve last-known-good
+   t   user req/s   DB queries/s   DB errors/s   users served   cache
+   0s      200,000              0             0          100%   VALID
+   5s      200,000            500             0          100%   INVALID
+   6s      200,000            500             0          100%   INVALID
+  10s      200,000            500             0          100%   INVALID
+  15s      200,000            500             0          100%   VALID
+  16s      200,000              0             0          100%   VALID
+  20s      200,000              0             0          100%   VALID
+  25s      200,000              0             0          100%   VALID
+  30s      200,000              0             0          100%   VALID
+  35s      200,000              0             0          100%   VALID
+  40s      200,000              0             0          100%   VALID
+  45s      200,000              0             0          100%   VALID
+  46s      200,000              0             0          100%   VALID
+  50s      200,000              0             0          100%   VALID
+  55s      200,000              0             0          100%   VALID
+  60s      200,000              0             0          100%   VALID
+  65s      200,000              0             0          100%   VALID
+   peak DB load: 500 queries/s (capacity 20,000)   failed user requests: 0   DB errors stop at: never had any
+
